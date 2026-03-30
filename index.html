@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sunrise Property</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial;
+      margin:0;
+      background: linear-gradient(to bottom, #0f172a, #1e293b);
+      color:white;
+      text-align:center;
+    }
+
+    .container {
+      padding:25px;
+    }
+
+    h1 {
+      font-size:28px;
+      margin-top:20px;
+    }
+
+    p {
+      color:#cbd5e1;
+    }
+
+    .btn {
+      background:#22c55e;
+      color:white;
+      padding:15px;
+      border:none;
+      width:80%;
+      font-size:18px;
+      border-radius:10px;
+      margin-top:15px;
+      cursor:pointer;
+    }
+
+    .option {
+      background:#1e293b;
+      padding:15px;
+      margin:10px;
+      border-radius:10px;
+      border:1px solid #334155;
+      cursor:pointer;
+    }
+
+    input {
+      width:85%;
+      padding:12px;
+      margin:10px;
+      border-radius:8px;
+      border:none;
+    }
+
+    .call-btn {
+      background:#3b82f6;
+    }
+
+    .whatsapp {
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      background:#25D366;
+      color:white;
+      padding:15px;
+      border-radius:50%;
+      font-size:20px;
+      text-decoration:none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container" id="home">
+  <h1>Sunrise Property</h1>
+  <p>Find Your Perfect Property</p>
+
+  <button class="btn" onclick="showOptions()">Contact Us</button>
+  <br>
+  <a href="tel:9888118554">
+    <button class="btn call-btn">Call Now</button>
+  </a>
+</div>
+
+<div class="container" id="options" style="display:none;">
+  <h2>Select Your Requirement</h2>
+
+  <div class="option" onclick="selectOption('Investment Purpose')">Investment Purpose</div>
+  <div class="option" onclick="selectOption('Commercial Property')">Commercial Property</div>
+  <div class="option" onclick="selectOption('Residential Property')">Residential Property</div>
+  <div class="option" onclick="selectOption('Plots')">Plots</div>
+  <div class="option" onclick="selectOption('Agriculture Land')">Agriculture Land</div>
+
+</div>
+
+<div class="container" id="form" style="display:none;">
+  <h2>Enter Your Details</h2>
+
+  <form action="https://formspree.io/f/xqegqakk" method="POST">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_subject" value="New Sunrise Property Lead">
+    <input type="hidden" name="option" id="selectedOption">
+
+    <input type="text" name="name" placeholder="Name" required><br>
+    <input type="tel" name="phone" placeholder="Phone Number" required><br>
+    <input type="text" name="city" placeholder="City" required><br>
+
+    <button class="btn" type="submit">Submit</button>
+  </form>
+</div>
+
+<!-- WhatsApp Button -->
+<a class="whatsapp" href="https://wa.me/919888118554" target="_blank">💬</a>
+
+<script>
+function showOptions(){
+  document.getElementById('home').style.display='none';
+  document.getElementById('options').style.display='block';
+}
+
+function selectOption(option){
+  document.getElementById('options').style.display='none';
+  document.getElementById('form').style.display='block';
+  document.getElementById('selectedOption').value = option;
+}
+</script>
+
+</body>
+</html>
